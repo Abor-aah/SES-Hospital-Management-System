@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Directory | SES Hospital</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: { hospital: { navy: '#14283f', teal: '#0d9488' } }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-slate-50 font-sans text-slate-800">
+
+<div class="min-h-screen flex flex-col lg:flex-row">
+
+    <aside class="w-full lg:w-64 bg-hospital-navy text-white lg:min-h-screen">
+        <div class="p-7 border-b border-white/10">
+            <h1 class="text-xl font-extrabold">SES <span class="text-teal-400">Hospital</span></h1>
+            <p class="text-[10px] tracking-widest text-slate-400 mt-1">MANAGEMENT SYSTEM</p>
+        </div>
+
+        <nav class="p-5 space-y-2">
+            <a href="/" class="block px-4 py-3 rounded-xl text-sm text-slate-300 hover:bg-white/10">◈ Dashboard</a>
+            <a href="/patients" class="block px-4 py-3 rounded-xl text-sm bg-hospital-teal font-semibold">♙ Patient Records</a>
+            <a href="/patients/add" class="block px-4 py-3 rounded-xl text-sm text-slate-300 hover:bg-white/10">＋ Register Patient</a>
+            <a href="/doctors" class="block px-4 py-3 rounded-xl text-sm text-slate-300 hover:bg-white/10">⚕ Medical Staff</a>
+            <a href="/appointments" class="block px-4 py-3 rounded-xl text-sm text-slate-300 hover:bg-white/10">▦ Appointments</a>
+            <a href="/bills" class="block px-4 py-3 rounded-xl text-sm text-slate-300 hover:bg-white/10">▤ Billing</a>
+            <a href="/payments" class="block px-4 py-3 rounded-xl text-sm text-slate-300 hover:bg-white/10">₵ Payments</a>
+        </nav>
+    </aside>
+
+    <main class="flex-1 min-w-0">
+
+        <header class="bg-white border-b border-slate-200 px-6 lg:px-10 py-5">
+            <p class="text-xs text-slate-400 font-medium">SES HOSPITAL / PATIENT MANAGEMENT</p>
+            <h2 class="text-xl font-bold mt-1">Patient Directory</h2>
+        </header>
+
+        <div class="p-6 lg:p-10 max-w-7xl mx-auto">
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+                <div>
+                    <h3 class="text-2xl font-extrabold text-slate-900">Registered Patients</h3>
+                    <p class="text-sm text-slate-500 mt-1">View and manage patient records.</p>
+                </div>
+
+                <a href="/patients/add" class="bg-hospital-teal hover:bg-teal-700 text-white px-5 py-3 rounded-xl text-sm font-semibold text-center transition">
+                    + Register New Patient
+                </a>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+
+                <div class="p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h4 class="font-bold text-slate-900">Patient Records</h4>
+                        <p class="text-xs text-slate-400 mt-1">{{ patients|length }} records displayed</p>
+                    </div>
+
+                    <input
+                        id="patientSearch"
+                        type="search"
+                        placeholder="Search patients..."
+                        class="w-full sm:w-64 border border-slate-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500"
+                    >
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead class="bg-slate-50 text-slate-500 text-xs uppercase tracking-wider">
+                            <tr>
+                                <th class="px-6 py-4">Patient ID</th>
+                                <th class="px-6 py-4">Patient Name</th>
+                                <th class="px-6 py-4">Phone Number</th>
+                                <th class="px-6 py-4">Email Address</th>
+                                <th class="px-6 py-4">Record Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="patientTable" class="divide-y divide-slate-100 text-sm">
+                            {% for patient in patients %}
+                            <tr class="patient-row hover:bg-slate-50 transition">
+                                <td class="px-6 py-4 font-semibold text-teal-700">
+                                    {{ patient.patient_number }}
+                                </td>
+
+                                <td class="px-6 py-4">
+                                    <div class="font-semibold text-slate-800">
+                                        {{ patient.first_name }} {{ patient.last_name }}
+                                    </div>
+                                    <div class="text-xs text-slate-400">
+                                        Database ID: {{ patient.patient_id }}
+                                    </div>
+                                </td>
+
+                                <td class="px-6 py-4 text-slate-600">
+                                    {{ patient.phone or 'Not provided' }}
+                                </td>
+
+                                <td class="px-6 py-4 text-slate-600">
+                                    {{ patient.email or 'Not provided' }}
+                                </td>
+
+                                <td class="px-6 py-4">
+                                    <span class="bg-emerald-50 text-emerald-700 px-3 py-1 rounded-full text-xs font-semibold">
+                                        Registered
+                                    </span>
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="5" class="px-6 py-12 text-center text-slate-400">
+                                    No patient records found.
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="noResults" class="hidden text-center py-8 text-sm text-slate-500">
+                    No matching patient records found.
+                </div>
+
+            </div>
+
+            <div class="mt-6 text-xs text-slate-400">
+                SES Hospital Management System · Patient Information Module
+            </div>
+
+        </div>
+    </main>
+</div>
+
+<script>
+    const searchInput = document.getElementById('patientSearch');
+    const rows = document.querySelectorAll('.patient-row');
+    const noResults = document.getElementById('noResults');
+
+    searchInput.addEventListener('input', function () {
+        const term = this.value.toLowerCase().trim();
+        let visible = 0;
+
+        rows.forEach(row => {
+            const matches = row.textContent.toLowerCase().includes(term);
+            row.style.display = matches ? '' : 'none';
+            if (matches) visible++;
+        });
+
+        noResults.classList.toggle('hidden', visible !== 0);
+    });
+</script>
+
+</body>
+</html>

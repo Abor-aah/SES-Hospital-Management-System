@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payments | SES Hospital</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>body { font-family: 'Inter', sans-serif; }</style>
+</head>
+
+<body class="bg-slate-100 min-h-screen">
+
+<div class="flex min-h-screen">
+
+    <aside class="hidden md:flex w-64 bg-slate-900 text-white flex-col p-6">
+        <h1 class="text-2xl font-extrabold">SES Hospital</h1>
+        <p class="text-slate-400 text-sm mb-10">Management System</p>
+
+        <nav class="space-y-3 text-sm">
+            <a href="/" class="block rounded-lg px-4 py-3 hover:bg-slate-800">Dashboard</a>
+            <a href="/patients" class="block rounded-lg px-4 py-3 hover:bg-slate-800">Patients</a>
+            <a href="/doctors" class="block rounded-lg px-4 py-3 hover:bg-slate-800">Doctors</a>
+            <a href="/appointments" class="block rounded-lg px-4 py-3 hover:bg-slate-800">Appointments</a>
+            <a href="/bills" class="block rounded-lg px-4 py-3 hover:bg-slate-800">Billing</a>
+            <a href="/payments" class="block rounded-lg px-4 py-3 bg-teal-600 font-semibold">Payments</a>
+        </nav>
+    </aside>
+
+    <main class="flex-1 p-6 md:p-10">
+
+        <div class="max-w-5xl mx-auto">
+
+            <div class="mb-8">
+                <p class="text-sm font-semibold text-teal-700">FINANCIAL MANAGEMENT</p>
+                <h2 class="text-3xl font-extrabold text-slate-900 mt-2">Record Payment</h2>
+                <p class="text-slate-500 mt-2">
+                    Process patient payments securely through the hospital billing system.
+                </p>
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="mb-5 rounded-lg p-4 text-sm
+                        {% if category == 'success' %}
+                            bg-green-100 text-green-800
+                        {% else %}
+                            bg-red-100 text-red-800
+                        {% endif %}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endwith %}
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+                <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8">
+
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">
+                        Payment Information
+                    </h3>
+
+                    <p class="text-sm text-slate-500 mb-7">
+                        Complete the fields below to record a payment.
+                    </p>
+
+                    <form method="POST" action="/payments" class="space-y-5">
+
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">
+                                Select Outstanding Bill *
+                            </label>
+
+                            <select name="bill_id" id="billSelect" required
+                                    class="w-full rounded-lg border border-slate-300 px-4 py-3 bg-white outline-none focus:ring-2 focus:ring-teal-500">
+
+                                <option value="">Choose a bill</option>
+
+                                {% for bill in bills %}
+                                <option value="{{ bill.bill_id }}"
+                                        data-balance="{{ bill.balance }}">
+                                    {{ bill.bill_number }} — Outstanding: GH₵ {{ "%.2f"|format(bill.balance) }}
+                                </option>
+                                {% endfor %}
+
+                            </select>
+                        </div>
+
+                        <div class="bg-slate-50 border border-slate-200 rounded-lg p-4">
+                            <p class="text-xs text-slate-500 font-semibold uppercase">
+                                Selected Bill Balance
+                            </p>
+                            <p id="balanceDisplay" class="text-2xl font-extrabold text-teal-700 mt-2">
+                                GH₵ 0.00
+                            </p>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">
+                                Payment Amount (GH₵) *
+                            </label>
+                            <input type="number" name="amount" id="amountInput"
+                                   min="0.01" step="0.01" required
+                                   placeholder="Enter payment amount"
+                                   class="w-full rounded-lg border border-slate-300 px-4 py-3 outline-none focus:ring-2 focus:ring-teal-500">
+                            <p id="amountMessage" class="text-xs text-slate-500 mt-2">
+                                Enter an amount not exceeding the outstanding balance.
+                            </p>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">
+                                Payment Reference *
+                            </label>
+                            <input type="text" name="payment_reference" required
+                                   placeholder="e.g. PAY-2026-001"
+                                   class="w-full rounded-lg border border-slate-300 px-4 py-3 outline-none focus:ring-2 focus:ring-teal-500">
+                            <p class="text-xs text-slate-500 mt-2">
+                                Each payment must have a unique reference.
+                            </p>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">
+                                Payment Method *
+                            </label>
+                            <select name="payment_method" required
+                                    class="w-full rounded-lg border border-slate-300 px-4 py-3 bg-white outline-none focus:ring-2 focus:ring-teal-500">
+                                <option value="">Select payment method</option>
+                                <option value="Cash">Cash</option>
+                                <option value="Mobile Money">Mobile Money</option>
+                                <option value="Card">Card</option>
+                                <option value="Bank Transfer">Bank Transfer</option>
+                            </select>
+                        </div>
+
+                        <div class="pt-5 border-t border-slate-200 flex flex-col sm:flex-row gap-3">
+                            <a href="/bills"
+                               class="text-center px-6 py-3 rounded-lg border border-slate-300 text-slate-700 font-semibold hover:bg-slate-50">
+                                Cancel
+                            </a>
+
+                            <button type="submit" id="submitButton"
+                                    class="flex-1 px-6 py-3 rounded-lg bg-teal-600 text-white font-semibold hover:bg-teal-700 disabled:opacity-50 disabled:cursor-not-allowed">
+                                Process Payment
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+
+                <div class="space-y-6">
+
+                    <div class="bg-slate-900 text-white rounded-2xl p-6 shadow-sm">
+                        <div class="text-teal-400 text-sm font-semibold mb-3">
+                            SES HOSPITAL
+                        </div>
+                        <h3 class="text-xl font-bold">Payment Management</h3>
+                        <p class="text-slate-300 text-sm mt-3 leading-6">
+                            Payments are processed using the database payment function.
+                            The system checks the outstanding balance and rejects
+                            duplicate payment references and excessive payments.
+                        </p>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                        <h3 class="font-bold text-slate-900 mb-4">Payment Guidelines</h3>
+
+                        <ul class="space-y-3 text-sm text-slate-600">
+                            <li>✓ Select an outstanding bill.</li>
+                            <li>✓ Enter a positive payment amount.</li>
+                            <li>✓ Provide a unique payment reference.</li>
+                            <li>✓ Choose the correct payment method.</li>
+                            <li>✓ Confirm the details before processing.</li>
+                        </ul>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="text-center text-xs text-slate-400 mt-8">
+                © 2026 SES Hospital Management System
+            </div>
+
+        </div>
+
+    </main>
+</div>
+
+<script>
+    const billSelect = document.getElementById("billSelect");
+    const balanceDisplay = document.getElementById("balanceDisplay");
+    const amountInput = document.getElementById("amountInput");
+    const amountMessage = document.getElementById("amountMessage");
+    const submitButton = document.getElementById("submitButton");
+
+    let selectedBalance = 0;
+
+    billSelect.addEventListener("change", function () {
+        const option = this.options[this.selectedIndex];
+
+        selectedBalance = Number(option.dataset.balance || 0);
+
+        balanceDisplay.textContent =
+            "GH₵ " + selectedBalance.toFixed(2);
+
+        amountInput.max = selectedBalance || "";
+
+        amountInput.value = "";
+        amountMessage.textContent =
+            "Enter an amount not exceeding GH₵ " + selectedBalance.toFixed(2);
+    });
+
+    amountInput.addEventListener("input", function () {
+        const amount = Number(this.value);
+
+        if (amount > selectedBalance && selectedBalance > 0) {
+            amountMessage.textContent =
+                "Amount exceeds the outstanding balance.";
+            amountMessage.className = "text-xs text-red-600 mt-2";
+            submitButton.disabled = true;
+        } else {
+            amountMessage.textContent =
+                "Enter an amount not exceeding the outstanding balance.";
+            amountMessage.className = "text-xs text-slate-500 mt-2";
+            submitButton.disabled = false;
+        }
+    });
+</script>
+
+</body>
+</html>

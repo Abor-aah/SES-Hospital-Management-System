@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SES Hospital | Administration Portal</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        hospital: {
+                            navy: '#14283f',
+                            teal: '#0d9488',
+                            light: '#f4f7fb'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-hospital-light font-sans text-slate-800">
+
+<div class="min-h-screen flex flex-col lg:flex-row">
+
+    <aside class="w-full lg:w-64 bg-hospital-navy text-white lg:min-h-screen flex flex-col">
+
+        <div class="px-7 py-7 border-b border-white/10">
+            <div class="flex items-center gap-3">
+                <div class="h-12 w-12 rounded-xl bg-hospital-teal flex items-center justify-center text-2xl font-bold">
+                    ✚
+                </div>
+                <div>
+                    <h1 class="text-xl font-extrabold tracking-tight">
+                        SES <span class="text-teal-400">Hospital</span>
+                    </h1>
+                    <p class="text-[10px] tracking-widest text-slate-400 uppercase">
+                        Management System
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <nav class="p-5 flex-1">
+            <p class="text-[10px] font-bold tracking-widest text-slate-500 mb-4">MAIN MENU</p>
+
+            <a href="/" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-hospital-teal text-white mb-2 text-sm font-semibold">
+                ◈ Dashboard
+            </a>
+
+            <a href="/patients" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-300 hover:bg-white/10 mb-2 text-sm">
+                ♙ Patient Records
+            </a>
+
+            <a href="/patients/add" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-300 hover:bg-white/10 mb-2 text-sm">
+                ＋ Register Patient
+            </a>
+
+            <a href="/doctors" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-300 hover:bg-white/10 mb-2 text-sm">
+                ⚕ Medical Staff
+            </a>
+
+            <a href="/appointments" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-300 hover:bg-white/10 mb-2 text-sm">
+                ▦ Appointments
+            </a>
+
+            <p class="text-[10px] font-bold tracking-widest text-slate-500 mt-8 mb-4">FINANCE</p>
+
+            <a href="/bills" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-300 hover:bg-white/10 mb-2 text-sm">
+                ▤ Billing Records
+            </a>
+
+            <a href="/payments" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-300 hover:bg-white/10 mb-2 text-sm">
+                ₵ Payments
+            </a>
+        </nav>
+
+        <div class="p-5 border-t border-white/10">
+            <p class="text-xs text-slate-400">SES Hospital</p>
+            <p class="text-[10px] text-slate-500 mt-1">Administration Portal</p>
+        </div>
+    </aside>
+
+    <main class="flex-1 min-w-0">
+
+        <header class="bg-white border-b border-slate-200 px-6 lg:px-10 py-5 flex flex-wrap justify-between items-center gap-4">
+            <div>
+                <p class="text-xs text-slate-400 font-medium">SES HOSPITAL / OPERATIONS</p>
+                <h2 class="text-xl font-bold text-slate-900 mt-1">Dashboard Overview</h2>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <div class="h-10 w-10 rounded-full bg-teal-50 text-teal-700 flex items-center justify-center font-bold">
+                    SES
+                </div>
+                <div>
+                    <p class="text-sm font-semibold">Administrator</p>
+                    <p class="text-xs text-slate-400">Management Portal</p>
+                </div>
+            </div>
+        </header>
+
+        <div class="p-6 lg:p-10 max-w-7xl mx-auto">
+
+            <section class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-hospital-navy via-slate-800 to-teal-700 p-7 lg:p-9 text-white mb-9">
+                <div class="relative z-10 max-w-2xl">
+                    <p class="text-teal-300 text-xs font-bold tracking-widest uppercase mb-3">
+                        Hospital Administration
+                    </p>
+
+                    <h3 class="text-2xl lg:text-3xl font-bold mb-3">
+                        Welcome to SES Hospital
+                    </h3>
+
+                    <p class="text-slate-200 text-sm leading-6">
+                        Your central workspace for managing patient information,
+                        medical staff, appointments and hospital finances.
+                    </p>
+
+                    <a href="/patients/add" class="inline-block mt-6 bg-white text-hospital-navy px-5 py-3 rounded-lg text-sm font-bold hover:bg-teal-50 transition">
+                        + Register a Patient
+                    </a>
+                </div>
+
+                <div class="absolute -right-12 -bottom-24 h-72 w-72 rounded-full border-[35px] border-white/10"></div>
+                <div class="absolute right-20 -top-20 h-48 w-48 rounded-full bg-white/5"></div>
+            </section>
+
+            <div class="flex items-center justify-between mb-5">
+                <div>
+                    <h3 class="text-lg font-bold text-slate-900">Hospital Statistics</h3>
+                    <p class="text-xs text-slate-400 mt-1">Current records from the database</p>
+                </div>
+                <span class="text-xs font-semibold bg-teal-50 text-teal-700 px-3 py-2 rounded-full">
+                    Live database totals
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 mb-10">
+
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition">
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm text-slate-500 font-medium">Patients</span>
+                        <span class="h-10 w-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl">♙</span>
+                    </div>
+                    <p class="text-3xl font-extrabold mt-5">{{ patients }}</p>
+                    <p class="text-xs text-slate-400 mt-2">Registered patient records</p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition">
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm text-slate-500 font-medium">Doctors</span>
+                        <span class="h-10 w-10 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center text-xl">⚕</span>
+                    </div>
+                    <p class="text-3xl font-extrabold mt-5">{{ doctors }}</p>
+                    <p class="text-xs text-slate-400 mt-2">Registered medical staff</p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition">
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm text-slate-500 font-medium">Appointments</span>
+                        <span class="h-10 w-10 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center text-xl">▦</span>
+                    </div>
+                    <p class="text-3xl font-extrabold mt-5">{{ appointments }}</p>
+                    <p class="text-xs text-slate-400 mt-2">Recorded appointments</p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition">
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm text-slate-500 font-medium">Bills</span>
+                        <span class="h-10 w-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-xl">▤</span>
+                    </div>
+                    <p class="text-3xl font-extrabold mt-5">{{ bills }}</p>
+                    <p class="text-xs text-slate-400 mt-2">Billing records</p>
+                </div>
+
+            </div>
+
+            <div class="mb-5">
+                <h3 class="text-lg font-bold text-slate-900">Management Modules</h3>
+                <p class="text-xs text-slate-400 mt-1">Select a module to continue</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+
+                <a href="/patients" class="group bg-white p-6 rounded-2xl border border-slate-200 hover:border-teal-400 hover:shadow-md transition">
+                    <div class="h-12 w-12 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center text-xl">♙</div>
+                    <h4 class="font-bold mt-5 group-hover:text-teal-700">Patient Management</h4>
+                    <p class="text-xs text-slate-400 mt-2">View and manage patient information.</p>
+                    <p class="text-xs text-teal-700 font-bold mt-5">OPEN MODULE →</p>
+                </a>
+
+                <a href="/doctors" class="group bg-white p-6 rounded-2xl border border-slate-200 hover:border-teal-400 hover:shadow-md transition">
+                    <div class="h-12 w-12 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center text-xl">⚕</div>
+                    <h4 class="font-bold mt-5 group-hover:text-teal-700">Medical Staff</h4>
+                    <p class="text-xs text-slate-400 mt-2">View doctors and their departments.</p>
+                    <p class="text-xs text-teal-700 font-bold mt-5">OPEN MODULE →</p>
+                </a>
+
+                <a href="/appointments" class="group bg-white p-6 rounded-2xl border border-slate-200 hover:border-teal-400 hover:shadow-md transition">
+                    <div class="h-12 w-12 rounded-xl bg-orange-50 text-orange-700 flex items-center justify-center text-xl">▦</div>
+                    <h4 class="font-bold mt-5 group-hover:text-teal-700">Appointments</h4>
+                    <p class="text-xs text-slate-400 mt-2">Review hospital appointments.</p>
+                    <p class="text-xs text-teal-700 font-bold mt-5">OPEN MODULE →</p>
+                </a>
+
+                <a href="/bills" class="group bg-white p-6 rounded-2xl border border-slate-200 hover:border-teal-400 hover:shadow-md transition">
+                    <div class="h-12 w-12 rounded-xl bg-purple-50 text-purple-700 flex items-center justify-center text-xl">▤</div>
+                    <h4 class="font-bold mt-5 group-hover:text-teal-700">Billing Management</h4>
+                    <p class="text-xs text-slate-400 mt-2">Monitor bills and balances.</p>
+                    <p class="text-xs text-teal-700 font-bold mt-5">OPEN MODULE →</p>
+                </a>
+
+                <a href="/payments" class="group bg-white p-6 rounded-2xl border border-slate-200 hover:border-teal-400 hover:shadow-md transition">
+                    <div class="h-12 w-12 rounded-xl bg-green-50 text-green-700 flex items-center justify-center text-xl">₵</div>
+                    <h4 class="font-bold mt-5 group-hover:text-teal-700">Payment Processing</h4>
+                    <p class="text-xs text-slate-400 mt-2">Process patient payments.</p>
+                    <p class="text-xs text-teal-700 font-bold mt-5">OPEN MODULE →</p>
+                </a>
+
+                <a href="/patients/add" class="group bg-white p-6 rounded-2xl border border-slate-200 hover:border-teal-400 hover:shadow-md transition">
+                    <div class="h-12 w-12 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center text-xl">＋</div>
+                    <h4 class="font-bold mt-5 group-hover:text-teal-700">New Registration</h4>
+                    <p class="text-xs text-slate-400 mt-2">Add a patient to the database.</p>
+                    <p class="text-xs text-teal-700 font-bold mt-5">OPEN MODULE →</p>
+                </a>
+
+            </div>
+
+            <footer class="mt-12 pt-6 border-t border-slate-200 text-xs text-slate-400 flex flex-wrap justify-between gap-3">
+                <span>© 2026 SES Hospital Management System</span>
+                <span>PostgreSQL · Flask · Tailwind CSS</span>
+            </footer>
+
+        </div>
+    </main>
+</div>
+
+</body>
+</html>
